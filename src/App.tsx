@@ -105,7 +105,7 @@ export default function App() {
                 selectedRow={selectedRow}
                 setSelectedRow={handleSecret}
             />
-            <div style={{ height: "1rem" }} />
+            <div style={{ height: ".5rem" }} />
             <InputForm
                 selectedSecret={selectedSecret}
                 submitAdd={submitAdd}
