@@ -27,27 +27,6 @@ const columns: ColumnDef<Secret>[] = [
     }
 ];
 
-const data: Secret[] = [
-    {
-        id: 1,
-        issuer: "A",
-        user: "example@example.com",
-        secret: "DSJKDFKSDFKDL"
-    },
-    {
-        id: 2,
-        issuer: "B",
-        user: "example@example.com",
-        secret: "DSJKDFKSDFKDL"
-    },
-    {
-        id: 3,
-        issuer: "C",
-        user: "example@example.com",
-        secret: "DSJKDFKSDFKDL"
-    }
-];
-
 function submitAdd(v: Secret | undefined) {
     if (v === undefined) return;
     InsertNew(v.issuer, v.user, v.secret);
@@ -74,9 +53,12 @@ export default function App() {
         secret: ""
     });
 
+    const [data, setData] = React.useState<Secret[]>([]);
+
     React.useEffect(() => {
         FetchAll().then((data) => {
             console.log("Data fetched:", data);
+            setData(data);
         });
     }, []);
 
@@ -91,7 +73,7 @@ export default function App() {
             });
         } else {
             setSelectedRow(v);
-            setSelectedSecret(data[v - 1]);
+            setSelectedSecret(data[v - 1 < 0 ? 0 : v - 1]);
         }
     };
 
