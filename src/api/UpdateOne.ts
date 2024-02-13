@@ -7,7 +7,7 @@ export const UpdateOne = async (
     secret: string
 ) => {
     try {
-        const response = await axios.put("http://127.0.0.1:8000/api/update", {
+        const response = await axios.put("/api/update", {
             id,
             issuer,
             user,

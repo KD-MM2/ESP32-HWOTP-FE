@@ -6,7 +6,7 @@ export const InsertNew = async (
     secret: string
 ) => {
     try {
-        const response = await axios.post("http://127.0.0.1:8000/api/insert", {
+        const response = await axios.post("/api/insert", {
             issuer,
             user,
             secret

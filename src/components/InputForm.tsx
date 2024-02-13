@@ -114,7 +114,7 @@ function InputForm({
                         Update
                     </button>
                     <button
-                        id="del"
+                        id="delete"
                         className="border rounded p-1 btn"
                         disabled={secret?.id === 0 || inputError}
                         onClick={(event: any) => {

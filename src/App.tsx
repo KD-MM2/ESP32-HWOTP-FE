@@ -1,4 +1,3 @@
-"use client";
 import { ColumnDef } from "@tanstack/react-table";
 import { Secret } from "./components/schemas";
 import TableWithPagination from "./components/TableWithPagination";
