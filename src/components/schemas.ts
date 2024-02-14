@@ -3,4 +3,6 @@ export type Secret = {
     issuer: string;
     user: string;
     secret: string;
+    interval: number;
+    digits: number;
 };

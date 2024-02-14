@@ -18,7 +18,9 @@ function InputForm({
             id: 0,
             issuer: "",
             user: "",
-            secret: ""
+            secret: "",
+            interval: 30,
+            digits: 6
         }
     );
     const [inputError, setInputError] = React.useState<boolean>(true);
@@ -38,7 +40,15 @@ function InputForm({
 
     React.useEffect(() => {
         if (selectedSecret != undefined) setSecret(selectedSecret);
-        else setSecret({ id: 0, issuer: "", user: "", secret: "" });
+        else
+            setSecret({
+                id: 0,
+                issuer: "",
+                user: "",
+                secret: "",
+                interval: 30,
+                digits: 6
+            });
     }, [selectedSecret]);
 
     React.useEffect(() => {
@@ -86,6 +96,26 @@ function InputForm({
                     placeholder="Secret"
                     name="secret"
                     value={secret?.secret}
+                    onChange={handleInputChange}
+                    required
+                />
+                <input
+                    id="interval"
+                    className="form-field"
+                    type="number"
+                    placeholder="Interval"
+                    name="interval"
+                    value={secret?.interval}
+                    onChange={handleInputChange}
+                    required
+                />
+                <input
+                    id="digits"
+                    className="form-field"
+                    type="number"
+                    placeholder="Digits"
+                    name="digits"
+                    value={secret?.digits}
                     onChange={handleInputChange}
                     required
                 />

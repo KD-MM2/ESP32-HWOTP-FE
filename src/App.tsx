@@ -3,10 +3,10 @@ import { Secret } from "./components/schemas";
 import TableWithPagination from "./components/TableWithPagination";
 import InputForm from "./components/InputForm";
 import React from "react";
-import { DeleteOne } from "./api/DeleteOne";
-import { FetchAll } from "./api/FetchAll";
-import { InsertNew } from "./api/InsertNew";
-import { UpdateOne } from "./api/UpdateOne";
+import { DeleteOne } from "./api/delete";
+import { FetchAll } from "./api/fetch";
+import { InsertNew } from "./api/insert";
+import { UpdateOne } from "./api/update";
 
 const columns: ColumnDef<Secret>[] = [
     {
@@ -23,18 +23,26 @@ const columns: ColumnDef<Secret>[] = [
     },
     {
         header: "Seed",
-        accessorKey: "secret"
+        accessorKey: "secret_sub"
+    },
+    {
+        header: "Interval",
+        accessorKey: "interval"
+    },
+    {
+        header: "Digits",
+        accessorKey: "digits"
     }
 ];
 
 function submitAdd(v: Secret | undefined) {
     if (v === undefined) return;
-    InsertNew(v.issuer, v.user, v.secret);
+    InsertNew(v.issuer, v.user, v.secret, v.interval, v.digits);
 }
 
 function submitUpdate(v: Secret | undefined) {
     if (v === undefined) return;
-    UpdateOne(v.id, v.issuer, v.user, v.secret);
+    UpdateOne(v.id, v.issuer, v.user, v.secret, v.interval, v.digits);
 }
 
 function submitDelete(v: Secret | undefined) {
@@ -50,7 +58,9 @@ export default function App() {
         id: 0,
         issuer: "",
         user: "",
-        secret: ""
+        secret: "",
+        interval: 30,
+        digits: 6
     });
 
     const [data, setData] = React.useState<Secret[]>([]);
@@ -58,7 +68,13 @@ export default function App() {
     React.useEffect(() => {
         FetchAll().then((data) => {
             console.log("Data fetched:", data);
-            setData(data);
+
+            setData(
+                data.map((v: Secret) => ({
+                    ...v,
+                    secret_sub: v.secret.substring(0, 5) + "*".repeat(5)
+                }))
+            );
         });
     }, []);
 
@@ -69,7 +85,9 @@ export default function App() {
                 id: 0,
                 issuer: "",
                 user: "",
-                secret: ""
+                secret: "",
+                interval: 30,
+                digits: 6
             });
         } else {
             setSelectedRow(v);

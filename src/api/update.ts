@@ -4,14 +4,18 @@ export const UpdateOne = async (
     id: number,
     issuer: string,
     user: string,
-    secret: string
+    secret: string,
+    interval: number,
+    digits: number
 ) => {
     try {
-        const response = await axios.put("/api/update", {
+        const response = await axios.post("/api/update", {
             id,
             issuer,
             user,
-            secret
+            secret,
+            interval,
+            digits
         });
 
         console.log("Data updated successfully:", response.data);
