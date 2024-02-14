@@ -17,7 +17,9 @@ export const InsertNew = async (
         });
 
         console.log("Data inserted successfully:", response.data);
+        return JSON.parse(response.data);
     } catch (error) {
         console.error("Error inserting data:", error);
+        return null;
     }
 };

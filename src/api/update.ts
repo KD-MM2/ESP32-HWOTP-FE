@@ -19,7 +19,9 @@ export const UpdateOne = async (
         });
 
         console.log("Data updated successfully:", response.data);
+        return JSON.parse(response.data);
     } catch (error) {
         console.error("Error updating data:", error);
+        return null;
     }
 };

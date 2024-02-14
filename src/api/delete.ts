@@ -5,8 +5,8 @@ export const DeleteOne = async (id: number) => {
         const response = await axios.post("/api/delete", {
             id
         });
-        console.log(response.data);
+        return JSON.parse(response.data);
     } catch (error) {
-        console.error(error);
+        return null;
     }
 };

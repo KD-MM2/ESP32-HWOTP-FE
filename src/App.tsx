@@ -35,21 +35,6 @@ const columns: ColumnDef<Secret>[] = [
     }
 ];
 
-function submitAdd(v: Secret | undefined) {
-    if (v === undefined) return;
-    InsertNew(v.issuer, v.user, v.secret, v.interval, v.digits);
-}
-
-function submitUpdate(v: Secret | undefined) {
-    if (v === undefined) return;
-    UpdateOne(v.id, v.issuer, v.user, v.secret, v.interval, v.digits);
-}
-
-function submitDelete(v: Secret | undefined) {
-    if (v === undefined) return;
-    DeleteOne(v.id);
-}
-
 export default function App() {
     const [selectedRow, setSelectedRow] = React.useState<number | undefined>(
         undefined
@@ -64,6 +49,7 @@ export default function App() {
     });
 
     const [data, setData] = React.useState<Secret[]>([]);
+    const [error, setError] = React.useState<string>("");
 
     React.useEffect(() => {
         FetchAll().then((data) => {
@@ -95,6 +81,54 @@ export default function App() {
         }
     };
 
+    function submitAdd(v: Secret | undefined) {
+        if (v === undefined) return;
+        InsertNew(v.issuer, v.user, v.secret, v.interval, v.digits)
+            .then((data) => {
+                if (data === null || data.status === "error") return;
+                console.log("Data inserted:", data);
+                setData([
+                    ...data.map((v: Secret) => ({
+                        ...v,
+                        secret_sub: v.secret.substring(0, 5) + "*".repeat(5)
+                    }))
+                ]);
+            })
+            .catch((error) => console.error("Error inserting data:", error));
+    }
+
+    function submitUpdate(v: Secret | undefined) {
+        if (v === undefined) return;
+        UpdateOne(v.id, v.issuer, v.user, v.secret, v.interval, v.digits)
+            .then((data) => {
+                if (data === null || data.status === "error") return;
+                console.log("Data updated:", data);
+                setData([
+                    ...data.map((v: Secret) => ({
+                        ...v,
+                        secret_sub: v.secret.substring(0, 5) + "*".repeat(5)
+                    }))
+                ]);
+            })
+            .catch((error) => console.error("Error updating data:", error));
+    }
+
+    function submitDelete(v: Secret | undefined) {
+        if (v === undefined) return;
+        DeleteOne(v.id)
+            .then((data) => {
+                if (data === null || data.status === "error") return;
+                console.log("Data deleted:", data);
+                setData([
+                    ...data.map((v: Secret) => ({
+                        ...v,
+                        secret_sub: v.secret.substring(0, 5) + "*".repeat(5)
+                    }))
+                ]);
+            })
+            .catch((error) => console.error("Error deleting data:", error));
+    }
+
     return (
         <>
             <h1>ESP32 Hardware OTP</h1>
@@ -105,6 +139,7 @@ export default function App() {
                 setSelectedRow={handleSecret}
             />
             <div style={{ height: ".5rem" }} />
+            <label className="label"></label>
             <InputForm
                 selectedSecret={selectedSecret}
                 submitAdd={submitAdd}
