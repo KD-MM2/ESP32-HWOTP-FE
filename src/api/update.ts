@@ -17,7 +17,7 @@ export const UpdateOne = async (
             interval,
             digits
         });
-
+        console.log("UpdateOne response:", response, typeof response.data);
         console.log("Data updated successfully:", response.data);
         return JSON.parse(response.data);
     } catch (error) {

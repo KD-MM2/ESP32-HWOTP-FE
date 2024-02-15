@@ -15,7 +15,7 @@ export const InsertNew = async (
             interval,
             digits
         });
-
+        console.log("InsertNew response:", response, typeof response.data);
         console.log("Data inserted successfully:", response.data);
         return JSON.parse(response.data);
     } catch (error) {
