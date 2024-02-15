@@ -1,5 +1,5 @@
 import React from "react";
-import { Secret } from "./schemas";
+import { Secret, initialSecret } from "./schemas";
 import "./InputForm.css";
 
 function InputForm({
@@ -14,14 +14,7 @@ function InputForm({
     submitDelete: (v: Secret | undefined) => void;
 }) {
     const [secret, setSecret] = React.useState<Secret | undefined>(
-        selectedSecret || {
-            id: 0,
-            issuer: "",
-            user: "",
-            secret: "",
-            interval: 30,
-            digits: 6
-        }
+        selectedSecret || initialSecret
     );
     const [inputError, setInputError] = React.useState<boolean>(true);
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -40,15 +33,7 @@ function InputForm({
 
     React.useEffect(() => {
         if (selectedSecret != undefined) setSecret(selectedSecret);
-        else
-            setSecret({
-                id: 0,
-                issuer: "",
-                user: "",
-                secret: "",
-                interval: 30,
-                digits: 6
-            });
+        else setSecret(initialSecret);
     }, [selectedSecret]);
 
     React.useEffect(() => {
