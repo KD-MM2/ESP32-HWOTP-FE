@@ -1,5 +1,4 @@
-import { ColumnDef } from "@tanstack/react-table";
-import { Secret } from "./components/schemas";
+import { Secret, columns, initialSecret } from "./components/schemas";
 import TableWithPagination from "./components/TableWithPagination";
 import InputForm from "./components/InputForm";
 import React from "react";
@@ -7,51 +6,20 @@ import { DeleteOne } from "./api/delete";
 import { FetchAll } from "./api/fetch";
 import { InsertNew } from "./api/insert";
 import { UpdateOne } from "./api/update";
-
-const columns: ColumnDef<Secret>[] = [
-    {
-        header: "Index",
-        accessorKey: "id"
-    },
-    {
-        header: "Name",
-        accessorKey: "issuer"
-    },
-    {
-        header: "Username",
-        accessorKey: "user"
-    },
-    {
-        header: "Seed",
-        accessorKey: "secret_sub"
-    },
-    {
-        header: "Interval",
-        accessorKey: "interval"
-    },
-    {
-        header: "Digits",
-        accessorKey: "digits"
-    }
-];
+import "./App.css";
+import Alert from "./components/Alert";
 
 export default function App() {
     const [selectedRow, setSelectedRow] = React.useState<number | undefined>(
         undefined
     );
-    const [selectedSecret, setSelectedSecret] = React.useState<Secret>({
-        id: 0,
-        issuer: "",
-        user: "",
-        secret: "",
-        interval: 30,
-        digits: 6
-    });
+    const [selectedSecret, setSelectedSecret] =
+        React.useState<Secret>(initialSecret);
 
     const [data, setData] = React.useState<Secret[]>([]);
-    const [error, setError] = React.useState<string>("");
+    const [showAlert, setShowAlert] = React.useState<boolean>(false);
 
-    React.useEffect(() => {
+    function updateData() {
         FetchAll().then((data) => {
             console.log("Data fetched:", data);
 
@@ -62,19 +30,16 @@ export default function App() {
                 }))
             );
         });
+    }
+
+    React.useEffect(() => {
+        updateData();
     }, []);
 
     const handleSecret = (v: number | undefined) => {
         if (v === undefined) {
             setSelectedRow(undefined);
-            setSelectedSecret({
-                id: 0,
-                issuer: "",
-                user: "",
-                secret: "",
-                interval: 30,
-                digits: 6
-            });
+            setSelectedSecret(initialSecret);
         } else {
             setSelectedRow(v);
             setSelectedSecret(data[v - 1 < 0 ? 0 : v - 1]);
@@ -87,12 +52,7 @@ export default function App() {
             .then((data) => {
                 if (data === null || data.status === "error") return;
                 console.log("Data inserted:", data);
-                setData([
-                    ...data.map((v: Secret) => ({
-                        ...v,
-                        secret_sub: v.secret.substring(0, 5) + "*".repeat(5)
-                    }))
-                ]);
+                updateData();
             })
             .catch((error) => console.error("Error inserting data:", error));
     }
@@ -103,12 +63,7 @@ export default function App() {
             .then((data) => {
                 if (data === null || data.status === "error") return;
                 console.log("Data updated:", data);
-                setData([
-                    ...data.map((v: Secret) => ({
-                        ...v,
-                        secret_sub: v.secret.substring(0, 5) + "*".repeat(5)
-                    }))
-                ]);
+                updateData();
             })
             .catch((error) => console.error("Error updating data:", error));
     }
@@ -119,18 +74,13 @@ export default function App() {
             .then((data) => {
                 if (data === null || data.status === "error") return;
                 console.log("Data deleted:", data);
-                setData([
-                    ...data.map((v: Secret) => ({
-                        ...v,
-                        secret_sub: v.secret.substring(0, 5) + "*".repeat(5)
-                    }))
-                ]);
+                updateData();
             })
             .catch((error) => console.error("Error deleting data:", error));
     }
 
     return (
-        <>
+        <div style={{ userSelect: "none" }}>
             <h1>ESP32 Hardware OTP</h1>
             <TableWithPagination
                 data={data}
@@ -138,14 +88,22 @@ export default function App() {
                 selectedRow={selectedRow}
                 setSelectedRow={handleSecret}
             />
+
             <div style={{ height: ".5rem" }} />
-            <label className="label"></label>
+
+            <button onClick={() => setShowAlert(true)}>SHOW ALERT</button>
             <InputForm
                 selectedSecret={selectedSecret}
                 submitAdd={submitAdd}
                 submitDelete={submitDelete}
                 submitUpdate={submitUpdate}
             />
-        </>
+            <Alert
+                show={showAlert}
+                setShow={setShowAlert}
+                variant="info"
+                message="TEST ALERT MESSAGE"
+            />
+        </div>
     );
 }
