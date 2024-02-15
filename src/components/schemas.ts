@@ -44,3 +44,8 @@ export const initialSecret: Secret = {
     interval: 30,
     digits: 6
 };
+
+export type AlertType = {
+    variant: "info" | "success" | "warning" | "error";
+    message: string;
+};

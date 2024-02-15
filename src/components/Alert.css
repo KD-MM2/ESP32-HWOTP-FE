@@ -13,13 +13,13 @@
     text-decoration: none;
 }
 
-
 .success {
     border: 1px solid rgb(214, 233, 198);
     background-color: rgb(223, 240, 216);
 }
 
-.success .close {
+.success .close,
+.success .message {
     color: rgb(70, 136, 71);
 }
 
@@ -29,7 +29,7 @@
 }
 
 .error .close,
-.message {
+.error .message {
     color: rgb(185, 74, 72);
 }
 
@@ -49,6 +49,6 @@
 }
 
 .warning .close,
-.message {
+.warning .message {
     color: rgb(192, 152, 83);
 }

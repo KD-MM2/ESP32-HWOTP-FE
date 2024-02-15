@@ -1,20 +1,19 @@
 import "./Alert.css";
+import { AlertType } from "./schemas";
 
 function Alert({
     show,
     setShow,
-    variant,
-    message
+    alert
 }: {
     show: boolean;
     setShow: (v: boolean) => void;
-    variant: string;
-    message: string;
+    alert: AlertType;
 }) {
     return (
         <div style={{ display: "flex", justifyContent: "center" }}>
-            <div className={`alert ${variant}`} hidden={!show}>
-                <span className="message">{message}</span>
+            <div className={`alert ${alert.variant}`} hidden={!show}>
+                <span className="message">{alert.message}</span>
                 <span
                     className="close"
                     onClick={(event) => {
