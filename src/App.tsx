@@ -1,6 +1,6 @@
 import { Tab, TabList, TabPanel, Tabs } from "react-tabs";
-import "./App.css";
 import "react-tabs/style/react-tabs.css";
+import "./App.css";
 
 import Secrets from "./Secrets";
 function App() {
