@@ -8,7 +8,7 @@ export const InsertNew = async (
     digits: number
 ) => {
     try {
-        const response = await axios.post("/api/insert", {
+        const response = await axios.post("/api/secrets/insert", {
             issuer,
             user,
             secret,

@@ -49,3 +49,28 @@ export type AlertType = {
     variant: "info" | "success" | "warning" | "error";
     message: string;
 };
+
+export const initialAlert: AlertType = {
+    variant: "success",
+    message: "Success!"
+};
+
+export type Settings = {
+    apSsid: string;
+    apPass: string;
+    staSsid: string;
+    staPass: string;
+    tz: string;
+    ntp: string;
+    ntpAlt: string;
+};
+
+export const initialSettings: Settings = {
+    apSsid: "",
+    apPass: "",
+    staSsid: "",
+    staPass: "",
+    tz: "",
+    ntp: "",
+    ntpAlt: ""
+};

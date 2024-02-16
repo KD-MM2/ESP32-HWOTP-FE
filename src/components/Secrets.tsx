@@ -1,4 +1,10 @@
-import { Secret, columns, initialSecret, AlertType } from "./schemas";
+import {
+    Secret,
+    columns,
+    initialSecret,
+    AlertType,
+    initialAlert
+} from "./schemas";
 import TableWithPagination from "./TableWithPagination";
 import SecretsForm from "./SecretsForm";
 import React from "react";
@@ -16,10 +22,7 @@ export default function Secrets() {
         React.useState<Secret>(initialSecret);
 
     const [data, setData] = React.useState<Secret[]>([]);
-    const [alert, setAlert] = React.useState<AlertType>({
-        variant: "success",
-        message: "Success!"
-    });
+    const [alert, setAlert] = React.useState<AlertType>(initialAlert);
     const [showAlert, setShowAlert] = React.useState<boolean>(false);
 
     function updateData() {

@@ -2,7 +2,7 @@ import axios from "axios";
 
 export const DeleteOne = async (id: number) => {
     try {
-        const response = await axios.post("/api/delete", {
+        const response = await axios.post("/api/secrets/delete", {
             id
         });
         return response.data;

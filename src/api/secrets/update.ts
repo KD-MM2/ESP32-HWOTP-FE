@@ -9,7 +9,7 @@ export const UpdateOne = async (
     digits: number
 ) => {
     try {
-        const response = await axios.post("/api/update", {
+        const response = await axios.post("/api/secrets/update", {
             id,
             issuer,
             user,
