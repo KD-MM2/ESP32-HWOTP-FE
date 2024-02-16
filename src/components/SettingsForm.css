@@ -1,0 +1,25 @@
+.form-container {
+    margin: auto;
+    box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
+    padding: 10px;
+    font-family: "Roboto", sans-serif;
+}
+
+.input-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    padding: 10px;
+    align-items: center;
+}
+
+.wifi-box {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.wifi-box input {
+    width: 10rem;
+    font-size: inherit;
+}
