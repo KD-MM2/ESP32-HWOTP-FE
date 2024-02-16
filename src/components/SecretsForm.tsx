@@ -1,8 +1,9 @@
 import React from "react";
 import { Secret, initialSecret } from "./schemas";
-import "./InputForm.css";
+import FLInput from "./FLInput";
+import "./SecretsForm.css";
 
-function InputForm({
+export default function SecretsForm({
     selectedSecret,
     submitAdd,
     submitUpdate,
@@ -54,56 +55,54 @@ function InputForm({
     return (
         <div className="form-container">
             <form className="input-form">
-                <input
+                <FLInput
                     id="issuer"
-                    className="form-field"
                     type="text"
-                    placeholder="Issuer"
                     name="issuer"
+                    label="Issuer"
                     value={secret?.issuer}
                     onChange={handleInputChange}
-                    required
+                    required={true}
                 />
-                <input
+                <FLInput
                     id="user"
-                    className="form-field"
                     type="text"
-                    placeholder="Username"
                     name="user"
+                    label="Username"
                     value={secret?.user}
                     onChange={handleInputChange}
-                    required
+                    required={true}
                 />
-                <input
+
+                <FLInput
                     id="secret"
-                    className="form-field"
                     type="text"
-                    placeholder="Secret"
                     name="secret"
+                    label="Secret"
                     value={secret?.secret}
                     onChange={handleInputChange}
-                    required
+                    required={true}
                 />
-                <input
+
+                <FLInput
                     id="interval"
-                    className="form-field"
                     type="number"
-                    placeholder="Interval"
                     name="interval"
+                    label="Interval"
                     value={secret?.interval}
                     onChange={handleInputChange}
-                    required
+                    required={true}
                 />
-                <input
+                <FLInput
                     id="digits"
-                    className="form-field"
                     type="number"
-                    placeholder="Digits"
                     name="digits"
+                    label="Digits"
                     value={secret?.digits}
                     onChange={handleInputChange}
-                    required
+                    required={true}
                 />
+
                 <div className="flex items-center gap-2">
                     <button
                         id="add"
@@ -144,5 +143,3 @@ function InputForm({
         </div>
     );
 }
-
-export default InputForm;
