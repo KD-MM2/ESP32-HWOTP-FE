@@ -2,10 +2,10 @@ import { Secret, columns, initialSecret, AlertType } from "./schemas";
 import TableWithPagination from "./TableWithPagination";
 import SecretsForm from "./SecretsForm";
 import React from "react";
-import { DeleteOne } from "../api/delete";
-import { FetchAll } from "../api/fetch";
-import { InsertNew } from "../api/insert";
-import { UpdateOne } from "../api/update";
+import { DeleteOne } from "../api/secrets/delete";
+import { FetchAll } from "../api/secrets/fetch";
+import { InsertNew } from "../api/secrets/insert";
+import { UpdateOne } from "../api/secrets/update";
 import Alert from "./Alert";
 
 export default function Secrets() {

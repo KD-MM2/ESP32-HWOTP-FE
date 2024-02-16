@@ -4,6 +4,7 @@ import Alert from "./Alert";
 import SettingsForm from "./SettingsForm";
 
 export default function Settings() {
+    // @ts-ignore
     const [selectedSecret, setSelectedSecret] =
         React.useState<Secret>(initialSecret);
 
