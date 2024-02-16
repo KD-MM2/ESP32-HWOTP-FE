@@ -1,17 +1,12 @@
-import {
-    Secret,
-    columns,
-    initialSecret,
-    AlertType
-} from "./components/schemas";
-import TableWithPagination from "./components/TableWithPagination";
-import InputForm from "./components/InputForm";
+import { Secret, columns, initialSecret, AlertType } from "./schemas";
+import TableWithPagination from "./TableWithPagination";
+import SecretsForm from "./SecretsForm";
 import React from "react";
-import { DeleteOne } from "./api/delete";
-import { FetchAll } from "./api/fetch";
-import { InsertNew } from "./api/insert";
-import { UpdateOne } from "./api/update";
-import Alert from "./components/Alert";
+import { DeleteOne } from "../api/delete";
+import { FetchAll } from "../api/fetch";
+import { InsertNew } from "../api/insert";
+import { UpdateOne } from "../api/update";
+import Alert from "./Alert";
 
 export default function Secrets() {
     const [selectedRow, setSelectedRow] = React.useState<number | undefined>(
@@ -125,22 +120,20 @@ export default function Secrets() {
 
     return (
         <>
-            <div style={{ userSelect: "none" }}>
-                <TableWithPagination
-                    data={data}
-                    columns={columns}
-                    selectedRow={selectedRow}
-                    setSelectedRow={handleSecret}
-                />
-                <div style={{ height: ".5rem" }} />
-                <InputForm
-                    selectedSecret={selectedSecret}
-                    submitAdd={submitAdd}
-                    submitDelete={submitDelete}
-                    submitUpdate={submitUpdate}
-                />
-                <Alert show={showAlert} setShow={setShowAlert} alert={alert} />
-            </div>
+            <TableWithPagination
+                data={data}
+                columns={columns}
+                selectedRow={selectedRow}
+                setSelectedRow={handleSecret}
+            />
+            <div style={{ height: ".5rem" }} />
+            <SecretsForm
+                selectedSecret={selectedSecret}
+                submitAdd={submitAdd}
+                submitDelete={submitDelete}
+                submitUpdate={submitUpdate}
+            />
+            <Alert show={showAlert} setShow={setShowAlert} alert={alert} />
         </>
     );
 }
