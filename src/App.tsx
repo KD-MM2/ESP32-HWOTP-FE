@@ -2,7 +2,9 @@ import { Tab, TabList, TabPanel, Tabs } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
 import "./App.css";
 
-import Secrets from "./Secrets";
+import Secrets from "./components/Secrets";
+import Settings from "./components/Settings";
+
 function App() {
     return (
         <div className="App">
@@ -17,7 +19,7 @@ function App() {
                     <Secrets />
                 </TabPanel>
                 <TabPanel>
-                    <h2>Any content 2</h2>
+                    <Settings />
                 </TabPanel>
             </Tabs>
         </div>
