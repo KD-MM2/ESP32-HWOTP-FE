@@ -8,6 +8,7 @@ export default function FLInput({
     value,
     onChange,
     style,
+    props,
     required
 }: {
     id: string;
@@ -17,6 +18,7 @@ export default function FLInput({
     value: string | number | undefined;
     onChange: any;
     style?: any;
+    props?: any;
     required: boolean;
 }) {
     return (
@@ -32,6 +34,7 @@ export default function FLInput({
                     onChange(event);
                 }}
                 style={style}
+                {...props}
                 required={required}
             />
             <label className={value ? "filled" : ""}>{label}</label>

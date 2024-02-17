@@ -1,20 +1,82 @@
 import React from "react";
-import { AlertType, Settings, initialAlert, initialSettings } from "./schemas";
+import {
+    AlertType,
+    SettingsObj,
+    defaultSettings,
+    initialAlert,
+    initialSettings
+} from "./schemas";
 import Alert from "./Alert";
 import SettingsForm from "./SettingsForm";
+import { Update } from "../api/settings/update";
+import { FetchAll } from "../api/settings/fetch";
 
 export default function Settings() {
     // @ts-ignore
     const [currentSettings, setCurrentSettings] =
-        React.useState<Settings>(initialSettings);
+        React.useState<SettingsObj>(initialSettings);
     const [alert, setAlert] = React.useState<AlertType>(initialAlert);
     const [showAlert, setShowAlert] = React.useState<boolean>(false);
 
-    function submitUpdate(v: Settings | undefined) {
-        return;
+    function updateData() {
+        FetchAll().then((data) => {
+            console.log("Data fetched:", data);
+            setCurrentSettings(data);
+        });
     }
-    function submitDelete(v: Settings | undefined) {
-        return;
+
+    React.useEffect(() => {
+        updateData();
+    }, []);
+
+    const settingsToArray = (
+        settings: SettingsObj
+    ): { key: string; value: string }[] => {
+        return Object.keys(settings).map((key) => ({
+            key,
+            value: settings[key as keyof SettingsObj]
+        }));
+    };
+
+    function submitUpdate(v: SettingsObj | undefined) {
+        if (v === undefined) return;
+        console.log("Submitting update:", v, settingsToArray(v));
+        Update(settingsToArray(v))
+            .then((data) => {
+                if (data === null || data.status === "error") throw new Error();
+                console.log("Data updated:", data);
+                updateData();
+                handleAlert({
+                    variant: "success",
+                    message: "Data updated successfully!"
+                });
+            })
+            .catch((error) => {
+                console.error("Error updating data:", error);
+                handleAlert({
+                    variant: "error",
+                    message: "Error updating data!"
+                });
+            });
+    }
+    function submitReset() {
+        Update(settingsToArray(defaultSettings))
+            .then((data) => {
+                if (data === null || data.status === "error") throw new Error();
+                console.log("Data reset:", data);
+                updateData();
+                handleAlert({
+                    variant: "success",
+                    message: "Data reset successfully!"
+                });
+            })
+            .catch((error) => {
+                console.error("Error reset data:", error);
+                handleAlert({
+                    variant: "error",
+                    message: "Error reset data!"
+                });
+            });
     }
 
     function handleAlert(v: AlertType) {
@@ -28,7 +90,7 @@ export default function Settings() {
             <SettingsForm
                 currentSettings={currentSettings}
                 submitUpdate={submitUpdate}
-                submitDelete={submitDelete}
+                submitReset={submitReset}
             />
 
             <Alert show={showAlert} setShow={setShowAlert} alert={alert} />

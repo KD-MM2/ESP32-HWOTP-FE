@@ -55,22 +55,39 @@ export const initialAlert: AlertType = {
     message: "Success!"
 };
 
-export type Settings = {
-    apSsid: string;
-    apPass: string;
-    staSsid: string;
-    staPass: string;
+export type SettingsObj = {
+    ap_ssid: string;
+    ap_password: string;
+    sta_ssid: string;
+    sta_password: string;
     tz: string;
     ntp: string;
-    ntpAlt: string;
+    alt_ntp: string;
 };
 
-export const initialSettings: Settings = {
-    apSsid: "",
-    apPass: "",
-    staSsid: "",
-    staPass: "",
+export type Config = {
+    key: string;
+    value: string;
+};
+
+export type ConfigArrray = Config[];
+
+export const initialSettings: SettingsObj = {
+    ap_ssid: "",
+    ap_password: "",
+    sta_ssid: "",
+    sta_password: "",
     tz: "",
     ntp: "",
-    ntpAlt: ""
+    alt_ntp: ""
+};
+
+export const defaultSettings: SettingsObj = {
+    ap_ssid: "ESP32-HW-OTP",
+    ap_password: "12345678",
+    sta_ssid: "SSID",
+    sta_password: "PASSWORD",
+    tz: "JST-9",
+    ntp: "ntp.nict.jp",
+    alt_ntp: "ntp.jst.mfeed.ad.jp"
 };

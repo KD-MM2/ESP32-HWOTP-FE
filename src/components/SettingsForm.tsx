@@ -1,23 +1,23 @@
 import React from "react";
 import FLInput from "./FLInput";
 import "./SettingsForm.css";
-import { Settings, initialSettings } from "./schemas";
+import { SettingsObj, initialSettings } from "./schemas";
 
 export default function SecretsForm({
     currentSettings,
     submitUpdate,
-    submitDelete
+    submitReset
 }: {
-    currentSettings: Settings | undefined;
-    submitUpdate: (v: Settings | undefined) => void;
-    submitDelete: (v: Settings | undefined) => void;
+    currentSettings: SettingsObj | undefined;
+    submitUpdate: (v: SettingsObj | undefined) => void;
+    submitReset: () => void;
 }) {
     const custom_input = {
         width: "11.25rem",
         fontSize: "inherit"
     };
 
-    const [settings, setSettings] = React.useState<Settings | undefined>(
+    const [settings, setSettings] = React.useState<SettingsObj | undefined>(
         initialSettings
     );
     const [inputError, setInputError] = React.useState<boolean>(true);
@@ -39,20 +39,20 @@ export default function SecretsForm({
 
     React.useEffect(() => {
         if (
-            settings?.apSsid &&
-            settings?.apSsid.length > 0 &&
-            settings?.apPass &&
-            settings?.apPass.length > 0 &&
-            settings?.staSsid &&
-            settings?.staSsid.length > 0 &&
-            settings?.staPass &&
-            settings?.staPass.length > 0 &&
+            settings?.ap_ssid &&
+            settings?.ap_ssid.length > 0 &&
+            settings?.ap_password &&
+            settings?.ap_password.length > 7 &&
+            settings?.sta_ssid &&
+            settings?.sta_ssid.length > 0 &&
+            settings?.sta_password &&
+            settings?.sta_password.length > 7 &&
             settings?.tz &&
             settings?.tz.length > 0 &&
             settings?.ntp &&
             settings?.ntp.length > 0 &&
-            settings?.ntpAlt &&
-            settings?.ntpAlt.length > 0
+            settings?.alt_ntp &&
+            settings?.alt_ntp.length > 0
         ) {
             setInputError(false);
         } else {
@@ -70,44 +70,46 @@ export default function SecretsForm({
             <form className="input-form">
                 <div className="wifi-box">
                     <FLInput
-                        id="ap-ssid"
+                        id="ap_ssid"
                         type="text"
-                        name="ap-ssid"
+                        name="ap_ssid"
                         label="AP SSID"
-                        value={settings?.apSsid}
+                        value={settings?.ap_ssid}
                         style={custom_input}
                         onChange={handleInputChange}
                         required={true}
                     />
                     <FLInput
-                        id="ap-pass"
+                        id="ap_password"
                         type="text"
-                        name="ap-pass"
+                        name="ap_password"
                         label="AP Password"
-                        value={settings?.apPass}
+                        value={settings?.ap_password}
                         style={custom_input}
+                        props={{ minLength: 8 }}
                         onChange={handleInputChange}
                         required={true}
                     />
                 </div>
                 <div className="wifi-box">
                     <FLInput
-                        id="sta-ssid"
+                        id="sta_ssid"
                         type="text"
-                        name="sta-ssid"
+                        name="sta_ssid"
                         label="STA SSID"
-                        value={settings?.staSsid}
+                        value={settings?.sta_ssid}
                         style={custom_input}
                         onChange={handleInputChange}
                         required={true}
                     />
                     <FLInput
-                        id="sta-pass"
+                        id="sta_password"
                         type="text"
-                        name="sta-pass"
+                        name="sta_password"
                         label="STA Password"
-                        value={settings?.staPass}
+                        value={settings?.sta_password}
                         style={custom_input}
+                        props={{ minLength: 8 }}
                         onChange={handleInputChange}
                         required={true}
                     />
@@ -131,11 +133,11 @@ export default function SecretsForm({
                     required={true}
                 />
                 <FLInput
-                    id="ntp_alt"
+                    id="alt_ntp"
                     type="text"
-                    name="ntp_alt"
+                    name="alt_ntp"
                     label="Alt NTP Server"
-                    value={settings?.ntpAlt}
+                    value={settings?.alt_ntp}
                     onChange={handleInputChange}
                     required={true}
                 />
@@ -157,7 +159,7 @@ export default function SecretsForm({
                         disabled={inputError}
                         onClick={(event: any) => {
                             event.preventDefault();
-                            submitDelete(settings);
+                            submitReset();
                         }}
                     >
                         Reset
