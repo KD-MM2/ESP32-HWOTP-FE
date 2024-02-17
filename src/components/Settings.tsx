@@ -1,7 +1,7 @@
 import React from "react";
 import {
-    AlertType,
-    ConfigArray,
+    APIResponseType,
+    Config,
     SettingsObj,
     defaultSettings,
     initialAlert,
@@ -15,11 +15,12 @@ import { FetchAll } from "../api/settings/fetch";
 export default function Settings() {
     const [currentSettings, setCurrentSettings] =
         React.useState<SettingsObj>(initialSettings);
-    const [alert, setAlert] = React.useState<AlertType>(initialAlert);
+    const [alert, setAlert] = React.useState<APIResponseType>(initialAlert);
     const [showAlert, setShowAlert] = React.useState<boolean>(false);
 
     function updateData() {
         FetchAll().then((data) => {
+            if (data === null) return;
             console.log("Data fetched:", data);
             setCurrentSettings(configArrayToSettingsObj(data));
         });
@@ -29,9 +30,7 @@ export default function Settings() {
         updateData();
     }, []);
 
-    const configArrayToSettingsObj = (
-        configArray: ConfigArray
-    ): SettingsObj => {
+    const configArrayToSettingsObj = (configArray: Config[]): SettingsObj => {
         return configArray.reduce((settingsObj, config) => {
             const key = config.key as keyof SettingsObj;
             const value = config.value;
@@ -40,7 +39,7 @@ export default function Settings() {
         }, {} as SettingsObj);
     };
 
-    const settingsObjToArray = (settings: SettingsObj): ConfigArray => {
+    const settingsObjToArray = (settings: SettingsObj): Config[] => {
         const settingsArray = Object.keys(settings).map((key) => ({
             key,
             value: settings[key as keyof SettingsObj]
@@ -62,14 +61,14 @@ export default function Settings() {
                 console.log("Data updated:", data);
                 updateData();
                 handleAlert({
-                    variant: "success",
+                    status: data.status,
                     message: "Data updated successfully!"
                 });
             })
             .catch((error) => {
                 console.error("Error updating data:", error);
                 handleAlert({
-                    variant: "error",
+                    status: "error",
                     message: "Error updating data!"
                 });
             });
@@ -81,23 +80,23 @@ export default function Settings() {
                 console.log("Data reset:", data);
                 updateData();
                 handleAlert({
-                    variant: "success",
+                    status: data.status,
                     message: "Data reset successfully!"
                 });
             })
             .catch((error) => {
                 console.error("Error reset data:", error);
                 handleAlert({
-                    variant: "error",
+                    status: "error",
                     message: "Error reset data!"
                 });
             });
     }
 
-    function handleAlert(v: AlertType) {
+    function handleAlert(v: APIResponseType) {
         setAlert(v);
         setShowAlert(true);
-        setTimeout(() => setShowAlert(false), 10000);
+        setTimeout(() => setShowAlert(false), 6000);
     }
 
     return (

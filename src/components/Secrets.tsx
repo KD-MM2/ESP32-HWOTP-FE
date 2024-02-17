@@ -2,7 +2,7 @@ import {
     Secret,
     columns,
     initialSecret,
-    AlertType,
+    APIResponseType,
     initialAlert
 } from "./schemas";
 import TableWithPagination from "./TableWithPagination";
@@ -22,11 +22,12 @@ export default function Secrets() {
         React.useState<Secret>(initialSecret);
 
     const [data, setData] = React.useState<Secret[]>([]);
-    const [alert, setAlert] = React.useState<AlertType>(initialAlert);
+    const [alert, setAlert] = React.useState<APIResponseType>(initialAlert);
     const [showAlert, setShowAlert] = React.useState<boolean>(false);
 
     function updateData() {
         FetchAll().then((data) => {
+            if (data === null) return;
             console.log("Data fetched:", data);
             setData(
                 data.map((v: Secret) => ({
@@ -51,10 +52,10 @@ export default function Secrets() {
         }
     };
 
-    function handleAlert(v: AlertType) {
+    function handleAlert(v: APIResponseType) {
         setAlert(v);
         setShowAlert(true);
-        setTimeout(() => setShowAlert(false), 5000);
+        setTimeout(() => setShowAlert(false), 6000);
     }
 
     function submitAdd(v: Secret | undefined) {
@@ -65,14 +66,14 @@ export default function Secrets() {
                 console.log("Data inserted:", data);
                 updateData();
                 handleAlert({
-                    variant: "success",
-                    message: "Data inserted successfully!"
+                    status: data.status,
+                    message: data.message
                 });
             })
             .catch((error) => {
                 console.error("Error inserting data:", error);
                 handleAlert({
-                    variant: "error",
+                    status: "error",
                     message: "Error inserting data!"
                 });
             });
@@ -86,14 +87,14 @@ export default function Secrets() {
                 console.log("Data updated:", data);
                 updateData();
                 handleAlert({
-                    variant: "success",
-                    message: "Data updated successfully!"
+                    status: data.status,
+                    message: data.message
                 });
             })
             .catch((error) => {
                 console.error("Error updating data:", error);
                 handleAlert({
-                    variant: "error",
+                    status: "error",
                     message: "Error updating data!"
                 });
             });
@@ -108,14 +109,14 @@ export default function Secrets() {
                 console.log("Data deleted:", data);
                 updateData();
                 handleAlert({
-                    variant: "success",
-                    message: "Data deleted successfully!"
+                    status: data.status,
+                    message: data.message
                 });
             })
             .catch((error) => {
                 console.error("Error deleting data:", error);
                 handleAlert({
-                    variant: "error",
+                    status: "error",
                     message: "Error deleting data!"
                 });
             });

@@ -1,5 +1,5 @@
 import "./Alert.css";
-import { AlertType } from "./schemas";
+import { APIResponseType } from "./schemas";
 
 function Alert({
     show,
@@ -8,11 +8,11 @@ function Alert({
 }: {
     show: boolean;
     setShow: (v: boolean) => void;
-    alert: AlertType;
+    alert: APIResponseType;
 }) {
     return (
         <div style={{ display: "flex", justifyContent: "center" }}>
-            <div className={`alert ${alert.variant}`} hidden={!show}>
+            <div className={`alert ${alert.status}`} hidden={!show}>
                 <span className="message">{alert.message}</span>
                 <span
                     className="close"
