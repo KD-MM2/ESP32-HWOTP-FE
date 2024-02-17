@@ -12,7 +12,6 @@ import { Update } from "../api/settings/update";
 import { FetchAll } from "../api/settings/fetch";
 
 export default function Settings() {
-    // @ts-ignore
     const [currentSettings, setCurrentSettings] =
         React.useState<SettingsObj>(initialSettings);
     const [alert, setAlert] = React.useState<AlertType>(initialAlert);
