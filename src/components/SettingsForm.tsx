@@ -51,8 +51,8 @@ export default function SecretsForm({
             settings?.tz.length > 0 &&
             settings?.ntp &&
             settings?.ntp.length > 0 &&
-            settings?.alt_ntp &&
-            settings?.alt_ntp.length > 0
+            settings?.ntp_alt &&
+            settings?.ntp_alt.length > 0
         ) {
             setInputError(false);
         } else {
@@ -137,7 +137,7 @@ export default function SecretsForm({
                     type="text"
                     name="alt_ntp"
                     label="Alt NTP Server"
-                    value={settings?.alt_ntp}
+                    value={settings?.ntp_alt}
                     onChange={handleInputChange}
                     required={true}
                 />

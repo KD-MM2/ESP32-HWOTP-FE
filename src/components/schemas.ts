@@ -62,7 +62,7 @@ export type SettingsObj = {
     sta_password: string;
     tz: string;
     ntp: string;
-    alt_ntp: string;
+    ntp_alt: string;
 };
 
 export type Config = {
@@ -70,7 +70,7 @@ export type Config = {
     value: string;
 };
 
-export type ConfigArrray = Config[];
+export type ConfigArray = Config[];
 
 export const initialSettings: SettingsObj = {
     ap_ssid: "",
@@ -79,7 +79,7 @@ export const initialSettings: SettingsObj = {
     sta_password: "",
     tz: "",
     ntp: "",
-    alt_ntp: ""
+    ntp_alt: ""
 };
 
 export const defaultSettings: SettingsObj = {
@@ -89,5 +89,5 @@ export const defaultSettings: SettingsObj = {
     sta_password: "PASSWORD",
     tz: "JST-9",
     ntp: "ntp.nict.jp",
-    alt_ntp: "ntp.jst.mfeed.ad.jp"
+    ntp_alt: "ntp.jst.mfeed.ad.jp"
 };

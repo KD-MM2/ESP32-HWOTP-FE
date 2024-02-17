@@ -1,7 +1,7 @@
 import axios from "axios";
-import { ConfigArrray } from "../../components/schemas";
+import { ConfigArray } from "../../components/schemas";
 
-export const Update = async (data: ConfigArrray) => {
+export const Update = async (data: ConfigArray) => {
     try {
         const response = await axios.post("/api/configs/update", data);
         return response.data;

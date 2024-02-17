@@ -1,7 +1,7 @@
 import React from "react";
 import {
     AlertType,
-    ConfigArrray,
+    ConfigArray,
     SettingsObj,
     defaultSettings,
     initialAlert,
@@ -21,7 +21,7 @@ export default function Settings() {
     function updateData() {
         FetchAll().then((data) => {
             console.log("Data fetched:", data);
-            setCurrentSettings(data);
+            setCurrentSettings(configArrayToSettingsObj(data));
         });
     }
 
@@ -29,25 +29,34 @@ export default function Settings() {
         updateData();
     }, []);
 
-    const settingsToArray = (settings: SettingsObj): ConfigArrray => {
+    const configArrayToSettingsObj = (
+        configArray: ConfigArray
+    ): SettingsObj => {
+        return configArray.reduce((settingsObj, config) => {
+            const key = config.key as keyof SettingsObj;
+            const value = config.value;
+            settingsObj[key] = value;
+            return settingsObj;
+        }, {} as SettingsObj);
+    };
+
+    const settingsObjToArray = (settings: SettingsObj): ConfigArray => {
         const settingsArray = Object.keys(settings).map((key) => ({
             key,
             value: settings[key as keyof SettingsObj]
         }));
-
         const filteredArray = settingsArray.filter((item) => {
             const originalValue =
                 currentSettings[item.key as keyof SettingsObj];
             return item.value !== originalValue;
         });
-
         return filteredArray;
     };
 
     function submitUpdate(v: SettingsObj | undefined) {
         if (v === undefined) return;
-        console.log("Submitting update:", settingsToArray(v));
-        Update(settingsToArray(v))
+        console.log("Submitting update:", settingsObjToArray(v));
+        Update(settingsObjToArray(v))
             .then((data) => {
                 if (data === null || data.status === "error") throw new Error();
                 console.log("Data updated:", data);
@@ -66,7 +75,7 @@ export default function Settings() {
             });
     }
     function submitReset() {
-        Update(settingsToArray(defaultSettings))
+        Update(settingsObjToArray(defaultSettings))
             .then((data) => {
                 if (data === null || data.status === "error") throw new Error();
                 console.log("Data reset:", data);
