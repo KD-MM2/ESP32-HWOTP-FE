@@ -1,5 +1,6 @@
 import { ColumnDef } from "@tanstack/react-table";
 
+/////////// TYPES ///////////
 export type Secret = {
     id: number;
     issuer: string;
@@ -8,6 +9,28 @@ export type Secret = {
     interval: number;
     digits: number;
 };
+
+export type APIResponseType = {
+    status: "info" | "success" | "warning" | "error";
+    message: string;
+};
+
+export type SettingsObj = {
+    ap_ssid: string;
+    ap_password: string;
+    sta_ssid: string;
+    sta_password: string;
+    tz: string;
+    ntp: string;
+    ntp_alt: string;
+};
+
+export type Config = {
+    key: string;
+    value: string;
+};
+
+/////////// CONSTANTS ///////////
 
 export const columns: ColumnDef<Secret>[] = [
     {
@@ -45,32 +68,10 @@ export const initialSecret: Secret = {
     digits: 6
 };
 
-export type AlertType = {
-    variant: "info" | "success" | "warning" | "error";
-    message: string;
-};
-
-export const initialAlert: AlertType = {
-    variant: "success",
+export const initialAlert: APIResponseType = {
+    status: "success",
     message: "Success!"
 };
-
-export type SettingsObj = {
-    ap_ssid: string;
-    ap_password: string;
-    sta_ssid: string;
-    sta_password: string;
-    tz: string;
-    ntp: string;
-    ntp_alt: string;
-};
-
-export type Config = {
-    key: string;
-    value: string;
-};
-
-export type ConfigArray = Config[];
 
 export const initialSettings: SettingsObj = {
     ap_ssid: "",

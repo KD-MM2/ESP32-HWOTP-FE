@@ -1,8 +1,11 @@
-import axios from "axios";
+import axios, { AxiosResponse } from "axios";
+import { Secret } from "../../components/schemas";
 
-export const FetchAll = async () => {
+export const FetchAll = async (): Promise<Secret[] | null> => {
     try {
-        const response = await axios.get("/api/secrets/fetch");
+        const response: AxiosResponse<Secret[]> = await axios.get(
+            "/api/secrets/fetch"
+        );
         return response.data;
     } catch (error) {
         return null;

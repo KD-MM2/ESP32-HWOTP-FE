@@ -1,9 +1,15 @@
-import axios from "axios";
-import { ConfigArray } from "../../components/schemas";
+import axios, { AxiosResponse } from "axios";
+import { APIResponseType } from "../../components/schemas";
+import { Config } from "../../components/schemas";
 
-export const Update = async (data: ConfigArray) => {
+export const Update = async (
+    data: Config[]
+): Promise<APIResponseType | null> => {
     try {
-        const response = await axios.post("/api/configs/update", data);
+        const response: AxiosResponse<APIResponseType> = await axios.post(
+            "/api/configs/update",
+            data
+        );
         return response.data;
     } catch (error) {
         return null;
