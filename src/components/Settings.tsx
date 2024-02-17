@@ -62,7 +62,7 @@ export default function Settings() {
                     message: data.message
                 });
             })
-            .catch((error) => {
+            .catch(() => {
                 handleAlert({
                     status: "error",
                     message: "Error updating data!"
@@ -79,7 +79,7 @@ export default function Settings() {
                     message: data.message
                 });
             })
-            .catch((error) => {
+            .catch(() => {
                 handleAlert({
                     status: "error",
                     message: "Error reset data!"
