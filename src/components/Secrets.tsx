@@ -54,7 +54,7 @@ export default function Secrets() {
     function handleAlert(v: AlertType) {
         setAlert(v);
         setShowAlert(true);
-        setTimeout(() => setShowAlert(false), 10000);
+        setTimeout(() => setShowAlert(false), 5000);
     }
 
     function submitAdd(v: Secret | undefined) {

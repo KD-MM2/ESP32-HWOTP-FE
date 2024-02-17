@@ -1,6 +1,7 @@
 import React from "react";
 import {
     AlertType,
+    ConfigArrray,
     SettingsObj,
     defaultSettings,
     initialAlert,
@@ -28,13 +29,19 @@ export default function Settings() {
         updateData();
     }, []);
 
-    const settingsToArray = (
-        settings: SettingsObj
-    ): { key: string; value: string }[] => {
-        return Object.keys(settings).map((key) => ({
+    const settingsToArray = (settings: SettingsObj): ConfigArrray => {
+        const settingsArray = Object.keys(settings).map((key) => ({
             key,
             value: settings[key as keyof SettingsObj]
         }));
+
+        const filteredArray = settingsArray.filter((item) => {
+            const originalValue =
+                currentSettings[item.key as keyof SettingsObj];
+            return item.value !== originalValue;
+        });
+
+        return filteredArray;
     };
 
     function submitUpdate(v: SettingsObj | undefined) {
