@@ -28,7 +28,6 @@ export default function Secrets() {
     function updateData() {
         FetchAll().then((data) => {
             if (data === null) return;
-            console.log("Data fetched:", data);
             setData(
                 data.map((v: Secret) => ({
                     ...v,
@@ -63,15 +62,13 @@ export default function Secrets() {
         InsertNew(v.issuer, v.user, v.secret, v.interval, v.digits)
             .then((data) => {
                 if (data === null || data.status === "error") throw new Error();
-                console.log("Data inserted:", data);
                 updateData();
                 handleAlert({
                     status: data.status,
                     message: data.message
                 });
             })
-            .catch((error) => {
-                console.error("Error inserting data:", error);
+            .catch(() => {
                 handleAlert({
                     status: "error",
                     message: "Error inserting data!"
@@ -84,15 +81,13 @@ export default function Secrets() {
         UpdateOne(v.id, v.issuer, v.user, v.secret, v.interval, v.digits)
             .then((data) => {
                 if (data === null || data.status === "error") throw new Error();
-                console.log("Data updated:", data);
                 updateData();
                 handleAlert({
                     status: data.status,
                     message: data.message
                 });
             })
-            .catch((error) => {
-                console.error("Error updating data:", error);
+            .catch(() => {
                 handleAlert({
                     status: "error",
                     message: "Error updating data!"
@@ -105,16 +100,13 @@ export default function Secrets() {
         DeleteOne(v.id)
             .then((data) => {
                 if (data === null || data.status === "error") throw new Error();
-
-                console.log("Data deleted:", data);
                 updateData();
                 handleAlert({
                     status: data.status,
                     message: data.message
                 });
             })
-            .catch((error) => {
-                console.error("Error deleting data:", error);
+            .catch(() => {
                 handleAlert({
                     status: "error",
                     message: "Error deleting data!"

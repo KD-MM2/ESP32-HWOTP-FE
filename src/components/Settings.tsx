@@ -21,7 +21,6 @@ export default function Settings() {
     function updateData() {
         FetchAll().then((data) => {
             if (data === null) return;
-            console.log("Data fetched:", data);
             setCurrentSettings(configArrayToSettingsObj(data));
         });
     }
@@ -54,19 +53,16 @@ export default function Settings() {
 
     function submitUpdate(v: SettingsObj | undefined) {
         if (v === undefined) return;
-        console.log("Submitting update:", settingsObjToArray(v));
         Update(settingsObjToArray(v))
             .then((data) => {
                 if (data === null || data.status === "error") throw new Error();
-                console.log("Data updated:", data);
                 updateData();
                 handleAlert({
                     status: data.status,
-                    message: "Data updated successfully!"
+                    message: data.message
                 });
             })
             .catch((error) => {
-                console.error("Error updating data:", error);
                 handleAlert({
                     status: "error",
                     message: "Error updating data!"
@@ -77,15 +73,13 @@ export default function Settings() {
         Update(settingsObjToArray(defaultSettings))
             .then((data) => {
                 if (data === null || data.status === "error") throw new Error();
-                console.log("Data reset:", data);
                 updateData();
                 handleAlert({
                     status: data.status,
-                    message: "Data reset successfully!"
+                    message: data.message
                 });
             })
             .catch((error) => {
-                console.error("Error reset data:", error);
                 handleAlert({
                     status: "error",
                     message: "Error reset data!"
