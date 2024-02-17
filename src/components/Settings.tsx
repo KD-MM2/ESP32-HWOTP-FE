@@ -46,7 +46,7 @@ export default function Settings() {
 
     function submitUpdate(v: SettingsObj | undefined) {
         if (v === undefined) return;
-        console.log("Submitting update:", v, settingsToArray(v));
+        console.log("Submitting update:", settingsToArray(v));
         Update(settingsToArray(v))
             .then((data) => {
                 if (data === null || data.status === "error") throw new Error();

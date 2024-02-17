@@ -28,7 +28,7 @@ export default function FLInput({
                 className="form-field"
                 type={type}
                 name={name}
-                value={value}
+                value={value ? value : ""}
                 onChange={(event: any) => {
                     event.preventDefault();
                     onChange(event);
