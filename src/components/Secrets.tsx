@@ -55,7 +55,7 @@ export default function Secrets() {
     function handleAlert(v: APIResponseType) {
         setAlert(v);
         setShowAlert(true);
-        setTimeout(() => setShowAlert(false), 6000);
+        setTimeout(() => setShowAlert(false), 5000);
     }
 
     function submitAdd(v: Secret | undefined) {
@@ -63,18 +63,21 @@ export default function Secrets() {
         InsertNew(v.issuer, v.user, v.secret, v.interval, v.digits)
             .then((data) => {
                 if (data === null || data.status === "error") throw new Error();
-                updateData();
                 handleAlert({
                     status: data.status,
                     message: data.message
                 });
-                handleSecret(undefined);
             })
             .catch(() => {
                 handleAlert({
                     status: "error",
                     message: "Error inserting data!"
                 });
+            })
+            .finally(() => {
+                setSelectedRow(undefined);
+                setSelectedSecret(undefined);
+                updateData();
             });
     }
 
@@ -83,18 +86,21 @@ export default function Secrets() {
         UpdateOne(v.id, v.issuer, v.user, v.secret, v.interval, v.digits)
             .then((data) => {
                 if (data === null || data.status === "error") throw new Error();
-                updateData();
                 handleAlert({
                     status: data.status,
                     message: data.message
                 });
-                handleSecret(undefined);
             })
             .catch(() => {
                 handleAlert({
                     status: "error",
                     message: "Error updating data!"
                 });
+            })
+            .finally(() => {
+                setSelectedRow(undefined);
+                setSelectedSecret(undefined);
+                updateData();
             });
     }
 
@@ -103,18 +109,21 @@ export default function Secrets() {
         DeleteOne(v.id)
             .then((data) => {
                 if (data === null || data.status === "error") throw new Error();
-                updateData();
                 handleAlert({
                     status: data.status,
                     message: data.message
                 });
-                handleSecret(undefined);
             })
             .catch(() => {
                 handleAlert({
                     status: "error",
                     message: "Error deleting data!"
                 });
+            })
+            .finally(() => {
+                setSelectedRow(undefined);
+                setSelectedSecret(undefined);
+                updateData();
             });
     }
 
