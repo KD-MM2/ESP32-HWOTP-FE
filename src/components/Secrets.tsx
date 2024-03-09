@@ -18,8 +18,9 @@ export default function Secrets() {
     const [selectedRow, setSelectedRow] = React.useState<number | undefined>(
         undefined
     );
-    const [selectedSecret, setSelectedSecret] =
-        React.useState<Secret>(initialSecret);
+    const [selectedSecret, setSelectedSecret] = React.useState<
+        Secret | undefined
+    >(initialSecret);
 
     const [data, setData] = React.useState<Secret[]>([]);
     const [alert, setAlert] = React.useState<APIResponseType>(initialAlert);
@@ -67,6 +68,7 @@ export default function Secrets() {
                     status: data.status,
                     message: data.message
                 });
+                handleSecret(undefined);
             })
             .catch(() => {
                 handleAlert({
@@ -86,6 +88,7 @@ export default function Secrets() {
                     status: data.status,
                     message: data.message
                 });
+                handleSecret(undefined);
             })
             .catch(() => {
                 handleAlert({
@@ -105,6 +108,7 @@ export default function Secrets() {
                     status: data.status,
                     message: data.message
                 });
+                handleSecret(undefined);
             })
             .catch(() => {
                 handleAlert({
