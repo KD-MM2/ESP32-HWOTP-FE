@@ -11,6 +11,8 @@ import Alert from "./Alert";
 import SettingsForm from "./SettingsForm";
 import { Update } from "../api/settings/update";
 import { FetchAll } from "../api/settings/fetch";
+import { Backup } from "../api/settings/backup";
+import { Restore } from "../api/settings/restore";
 
 export default function Settings() {
     const [currentSettings, setCurrentSettings] =
@@ -56,11 +58,11 @@ export default function Settings() {
         Update(settingsObjToArray(v))
             .then((data) => {
                 if (data === null || data.status === "error") throw new Error();
-                updateData();
                 handleAlert({
                     status: data.status,
                     message: data.message
                 });
+                updateData();
             })
             .catch(() => {
                 handleAlert({
@@ -73,16 +75,63 @@ export default function Settings() {
         Update(settingsObjToArray(defaultSettings))
             .then((data) => {
                 if (data === null || data.status === "error") throw new Error();
-                updateData();
                 handleAlert({
                     status: data.status,
                     message: data.message
                 });
+                updateData();
             })
             .catch(() => {
                 handleAlert({
                     status: "error",
                     message: "Error reset data!"
+                });
+            });
+    }
+
+    function submitBackup() {
+        Backup()
+            .then((backupFile) => {
+                if (backupFile) {
+                    const downloadLink = document.createElement("a");
+                    downloadLink.href = URL.createObjectURL(backupFile);
+                    downloadLink.download = "hwotp.db";
+                    downloadLink.click();
+                    URL.revokeObjectURL(downloadLink.href);
+                    handleAlert({
+                        status: "success",
+                        message: "File download started!"
+                    });
+                } else {
+                    handleAlert({
+                        status: "error",
+                        message: "Backup file not available!"
+                    });
+                }
+            })
+            .catch(() => {
+                handleAlert({
+                    status: "error",
+                    message: "Error backing up file!"
+                });
+            });
+    }
+
+    function submitRestore(v: FormData | undefined) {
+        if (v === undefined) return;
+        Restore(v)
+            .then((data) => {
+                if (data === null || data.status === "error") throw new Error();
+                handleAlert({
+                    status: data.status,
+                    message: data.message
+                });
+                updateData();
+            })
+            .catch(() => {
+                handleAlert({
+                    status: "error",
+                    message: "Error restore data!"
                 });
             });
     }
@@ -99,6 +148,8 @@ export default function Settings() {
                 currentSettings={currentSettings}
                 submitUpdate={submitUpdate}
                 submitReset={submitReset}
+                submitBackup={submitBackup}
+                submitRestore={submitRestore}
             />
 
             <Alert show={showAlert} setShow={setShowAlert} alert={alert} />
