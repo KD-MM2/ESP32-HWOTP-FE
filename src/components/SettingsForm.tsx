@@ -8,13 +8,15 @@ export default function SecretsForm({
     submitUpdate,
     submitReset,
     submitBackup,
-    submitRestore
+    submitRestore,
+    submitSortSecrets
 }: {
     currentSettings: SettingsObj | undefined;
     submitUpdate: (v: SettingsObj | undefined) => void;
     submitReset: () => void;
     submitBackup: () => void;
     submitRestore: (v: FormData | undefined) => void;
+    submitSortSecrets: () => void;
 }) {
     const custom_input = {
         width: "11.25rem",
@@ -25,35 +27,16 @@ export default function SecretsForm({
         initialSettings
     );
     const [inputError, setInputError] = React.useState<boolean>(true);
-    const [selectedFile, setSelectedFile] = React.useState<File | undefined>(
-        undefined
-    );
+
     const fileInputRef = React.useRef(null);
 
     const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        setSelectedFile(event.target.files ? event.target.files[0] : undefined);
-        if (selectedFile != undefined) {
-            const formData = new FormData();
-            formData.append("file", selectedFile);
-            submitRestore(formData);
-        }
+        if (event.target.files == null || event.target.files?.length == 0)
+            return;
+        const formData = new FormData();
+        formData.append("file", event.target.files[0]);
+        submitRestore(formData);
     };
-
-    React.useEffect(() => {
-        console.log(typeof selectedFile);
-        if (selectedFile) {
-            const reader = new FileReader();
-            reader.onload = (event) => {
-                if (event.target) {
-                    const result = event.target.result;
-                    if (result) {
-                        console.log(result);
-                    }
-                }
-            };
-            reader.readAsText(selectedFile);
-        }
-    }, [selectedFile]);
 
     const handleUploadButtonClick = () => {
         if (fileInputRef.current) {
@@ -202,6 +185,16 @@ export default function SecretsForm({
                         }}
                     >
                         Reset
+                    </button>
+                    <button
+                        id="sort"
+                        className="border rounded p-1 btn"
+                        onClick={(event: any) => {
+                            event.preventDefault();
+                            submitSortSecrets();
+                        }}
+                    >
+                        Sort Secrets
                     </button>
                     <div style={{ height: "10px" }} />
                     <button

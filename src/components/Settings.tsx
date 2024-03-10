@@ -13,6 +13,7 @@ import { Update } from "../api/settings/update";
 import { FetchAll } from "../api/settings/fetch";
 import { Backup } from "../api/settings/backup";
 import { Restore } from "../api/settings/restore";
+import { SortSecrets } from "../api/secrets/sort";
 
 export default function Settings() {
     const [currentSettings, setCurrentSettings] =
@@ -71,10 +72,11 @@ export default function Settings() {
                 });
             });
     }
+
     function submitReset() {
         Update(settingsObjToArray(defaultSettings))
             .then((data) => {
-                if (data === null || data.status === "error") throw new Error();
+                if (data === null) throw new Error();
                 handleAlert({
                     status: data.status,
                     message: data.message
@@ -121,7 +123,26 @@ export default function Settings() {
         if (v === undefined) return;
         Restore(v)
             .then((data) => {
-                if (data === null || data.status === "error") throw new Error();
+                if (data === null) throw new Error();
+                handleAlert({
+                    status: data.status,
+                    message: data.message
+                });
+                updateData();
+            })
+            .catch((error) => {
+                console.error(error);
+                handleAlert({
+                    status: "error",
+                    message: "Error restore data!"
+                });
+            });
+    }
+
+    function submitSortSecrets() {
+        SortSecrets()
+            .then((data) => {
+                if (data === null) throw new Error();
                 handleAlert({
                     status: data.status,
                     message: data.message
@@ -131,7 +152,7 @@ export default function Settings() {
             .catch(() => {
                 handleAlert({
                     status: "error",
-                    message: "Error restore data!"
+                    message: "Error sorting secrets!"
                 });
             });
     }
@@ -150,6 +171,7 @@ export default function Settings() {
                 submitReset={submitReset}
                 submitBackup={submitBackup}
                 submitRestore={submitRestore}
+                submitSortSecrets={submitSortSecrets}
             />
 
             <Alert show={showAlert} setShow={setShowAlert} alert={alert} />
